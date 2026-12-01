@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Laravel HTTP Lens">
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="#141b2d"/>
+  <path d="M76 256 C136 148 376 148 436 256 C376 364 136 364 76 256 Z" fill="none" stroke="#e7eaf3" stroke-width="24" stroke-linejoin="round"/>
+  <circle cx="256" cy="256" r="70" fill="#19b38a"/>
+  <path d="M222 256 H286 M262 230 L288 256 L262 282" fill="none" stroke="#141b2d" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

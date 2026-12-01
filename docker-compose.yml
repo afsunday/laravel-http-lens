@@ -1,0 +1,23 @@
+services:
+  laravel-http-lens-test:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: laravel-http-lens-test
+    volumes:
+      - .:/var/www
+      - /var/www/vendor
+    working_dir: /var/www
+    environment:
+      - APP_ENV=testing
+      - DB_CONNECTION=sqlite
+      - DB_DATABASE=:memory:
+      - HTTPLENS_ENABLED=true
+      - HTTPLENS_TABLE_NAME=http_logs
+    command: vendor/bin/phpunit
+    networks:
+      - laravel-http-lens-network
+
+networks:
+  laravel-http-lens-network:
+    driver: bridge
