@@ -323,8 +323,7 @@
         <dialog id="log-detail"><div class="dialog-head"><strong>HTTP log details</strong><button type="button" onclick="this.closest('dialog').close()">Close</button></div><iframe title="HTTP log details"></iframe></dialog>
 
         <footer>
-            Laravel HTTP Lens by <a href="https://github.com/afsunday/laravel-http-lens" target="_blank" rel="noreferrer">afsunday</a>.
-            Based on <a href="https://github.com/farayaz/laravel-spy" target="_blank" rel="noreferrer">farayaz/laravel-spy</a>
+            Laravel HTTP Lens by <a href="https://github.com/afsunday/laravel-http-lens" target="_blank" rel="noreferrer">afsunday</a>
         </footer>
     </div>
 

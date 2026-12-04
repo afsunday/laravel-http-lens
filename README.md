@@ -22,7 +22,6 @@ was sent, what came back and how long it took.
 - [Dashboard](#dashboard)
 - [Delete old logs](#delete-old-logs)
 - [Troubleshooting](#troubleshooting)
-- [Moving from farayaz/laravel-spy](#moving-from-farayazlaravel-spy)
 - [Update the package](#update-the-package)
 - [Contributing](#contributing)
 - [License](#license)
@@ -74,29 +73,18 @@ production.
 
 ## Installation
 
-If your app already uses `farayaz/laravel-spy`, follow
-[these steps](#moving-from-farayazlaravel-spy) instead.
-
-1. The package is not on Packagist, so add its Git repository to your app's `composer.json`:
-
-   ```json
-   "repositories": [
-       { "type": "vcs", "url": "https://github.com/afsunday/laravel-http-lens" }
-   ]
-   ```
-
-2. Install the package, then publish its config and migrations:
+1. Install the package, then publish its config and migrations:
 
    ```bash
    composer require afsunday/laravel-http-lens
    php artisan vendor:publish --provider="Afsunday\HttpLens\HttpLensServiceProvider"
    ```
 
-3. To use a different table or database connection, [set it now](#database), before you create the
+2. To use a different table or database connection, [set it now](#database), before you create the
    table. Use a separate connection if your app sends requests inside database transactions.
    Otherwise, a rollback also removes their logs.
 
-4. Create the table:
+3. Create the table:
 
    ```bash
    php artisan migrate
@@ -576,84 +564,6 @@ See [Guzzle](#guzzle) for examples.
    Laravel can tell you are signed in.
 4. If your app caches its routes, run `php artisan route:cache` again.
 
-## Moving from farayaz/laravel-spy
-
-Both packages use the same table, so your existing logs are kept.
-
-**Your old settings do not carry over by themselves.** Follow every step before you deploy. If you miss
-your own list of fields to hide, those secrets could be saved.
-
-1. Add the repository shown in [Installation](#installation), then install this package **before**
-   you remove the original. Publish only its config:
-
-   ```bash
-   composer require afsunday/laravel-http-lens
-   php artisan vendor:publish --provider="Afsunday\HttpLens\HttpLensServiceProvider" --tag=config
-   ```
-
-2. Move your settings:
-   - In every `.env` file, including on your servers, change `SPY_` at the start of each setting to
-     `HTTPLENS_`.
-   - Copy any changes you made in `config/spy.php` to `config/httplens.php`.
-   - If you use your own table or database connection, check that both settings were moved.
-   - Check your list of fields to hide. `HTTPLENS_OBFUSCATES` replaces the new, longer default list,
-     so add any fields you want from it.
-
-3. **Keep the migrations you already have.** Do not publish this package's migrations or use
-   `vendor:publish --force`, which overwrites your files. Migrations that have already run will not
-   run again, but a new database still needs them. In your published migration files for this table:
-
-   | Replace | With |
-   | --- | --- |
-   | `config('spy.table_name')` | `config('httplens.table_name')` |
-   | `config('spy.connection')` or `config('spy.db_connection')` | `config('httplens.db_connection')` |
-
-   If your table does not have a `duration_ms` column, add it with a new migration.
-
-4. Update your code:
-
-   | Replace | With |
-   | --- | --- |
-   | `Farayaz\LaravelSpy\LaravelSpy` | `Afsunday\HttpLens\HttpLens` |
-   | Any other `Farayaz\LaravelSpy` | `Afsunday\HttpLens` |
-   | `LaravelSpy::` | `HttpLens::` |
-   | `LaravelSpyServiceProvider` | `HttpLensServiceProvider` |
-   | `config('spy.` | `config('httplens.` |
-   | `spy_csv(` and `spy_rule_map(` | `httplens_csv(` and `httplens_rule_map(` |
-   | `spy:clean` | `httplens:clean`. Add `--force` if it is [scheduled](#run-it-every-day) |
-   | Route names that start with `spy.` | The same names, starting with `httplens.` |
-
-   The dashboard moves from `/spy` to `/httplens`. To keep the old address, set
-   `HTTPLENS_DASHBOARD_PREFIX=spy`. If you changed its views, publish the
-   [new views](#change-the-design) and make your changes again.
-
-5. Delete `config/spy.php`, **then** remove the original. `config/spy.php` uses the original's helper
-   functions, so `artisan` fails if you remove the original first. Keeping both packages would log
-   every request twice.
-
-   ```bash
-   php artisan config:clear
-   composer remove farayaz/laravel-spy
-   ```
-
-6. Send a test request. Check that it adds one row and that your secrets are hidden. If your app caches
-   its config or routes, refresh those caches when you deploy.
-
-### What is different
-
-| Original | This package |
-| --- | --- |
-| Logs every domain | Logs every domain, or only those in `HTTPLENS_DOMAINS` |
-| The same reader for every domain | Each domain can have its own extractor |
-| Rules for hiding secrets need the exact domain | `*.example.com` works too |
-| XML becomes an array, and SOAP can be lost | XML is kept as text, with its secrets hidden |
-| In plain text, replaces the word `password` | Hides the value and keeps the word |
-| Saves files and uploads as base64 | Does not save them, unless the domain has an extractor |
-| Hides `password` and `token` by default | Also hides authorization headers, cookies, API keys, PINs and more |
-| Uses `🫣` to hide values | Uses `***` |
-| Always replaces Laravel's Guzzle client | Keeps your app's own client if it has one |
-| The migrations ignore the database connection setting | The migrations use it |
-
 ## Update the package
 
 ```bash
@@ -698,5 +608,4 @@ See [Testing](README_TESTING.md) for more about the tests.
 
 ## License
 
-Laravel HTTP Lens by [afsunday](https://github.com/afsunday) uses the [MIT license](LICENSE). It is based on
-[farayaz/laravel-spy](https://github.com/farayaz/laravel-spy) v1.8.0.
+Laravel HTTP Lens by [afsunday](https://github.com/afsunday) uses the [MIT license](LICENSE).
